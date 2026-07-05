@@ -1,0 +1,33 @@
+{
+  "feature_columns": [
+    "base_price",
+    "competitor_price",
+    "cost_price",
+    "stock_quantity",
+    "daily_views",
+    "daily_sales",
+    "add_to_cart_count",
+    "customer_rating",
+    "discount_percentage",
+    "advertising_spend",
+    "brand_encoded",
+    "category_encoded",
+    "promotion_encoded",
+    "season_encoded",
+    "day_of_week",
+    "demand_index",
+    "price_elasticity"
+  ],
+  "metrics": {
+    "train_mse": 2992.644172795228,
+    "train_rmse": 54.70506533032593,
+    "train_mae": 40.68476121557312,
+    "train_r2": 0.958173264219349,
+    "test_mse": 2770.34427779576,
+    "test_rmse": 52.63406005426296,
+    "test_mae": 40.09147694099711,
+    "test_r2": 0.9518915063623105
+  },
+  "model_type": "Linear Regression",
+  "training_date": "2026-03-14T22:53:46.235318"
+}

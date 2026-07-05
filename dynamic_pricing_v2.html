@@ -1,0 +1,1195 @@
+﻿ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DynamiPriceX - Price Predector</title>
+   <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background-image:url("ig.jpeg");
+            background-size:cover;
+            background-position: center;
+        }
+
+        .pricing-container {
+            background: whitesmoke;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #556B2F);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .user-info {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .user-info span {
+            opacity: 0.95;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 5px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            font-weight: 300;
+        }
+
+        .header p {
+            margin-top: 10px;
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .section-title {
+            color: #556B2F;
+            font-size: 1.2em;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        .form-row label {
+            font-weight: 600;
+            color: #333;
+            font-size: 1em;
+        }
+
+        .form-row input,
+        .form-row select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus {
+            outline: none;
+            border-color: #556B2F;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 30px 0;
+        }
+
+        .predict-btn {
+            background: linear-gradient(135deg, #556B2F);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .predict-btn:active {
+            transform: translateY(0);
+        }
+
+        .result-section {
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+
+            background-image:url("lg.jpg");
+            background-size:cover;
+            background-position: center;
+        }
+
+        .result-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .price-result {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .price-result h3 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: 600;
+
+            background-image:url("lg.jpg");
+            background-size:cover;
+            background-position: center;
+        }
+
+        .price-display {
+            font-size: 3.5em;
+            background-image:url("lg.jpg");
+            background-size:cover;
+            background-position: center;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            background: olivedrab;
+            font-weight: bold; ;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .chart-container h4 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, #556B2F);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        .trend-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 1.2em;
+        }
+
+        .trend-up {
+            color: #4caf50;
+        }
+
+        .trend-down {
+            color: #f44336;
+        }
+
+        .demand-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .demand-high {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .demand-medium {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .demand-low {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        canvas {
+            width: 100%;
+            height: 200px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .price-display {
+                font-size: 2.5em;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <div class="header">
+            <h1>DynamicPriceX - Price Predector</h1>
+            <p>Professional Price Optimization Engine</p>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="userName">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="section-title">📦 Product Information</div>
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="productId">Product ID</label>
+                    <input type="text" id="productId" placeholder="e.g., PROD-001" value="PROD-001">
+                </div>
+
+                <div class="input-group">
+                    <label for="productCategory">Product Category</label>
+                    <select id="productCategory">
+                        <option value="electronics">Electronics</option>
+                        <option value="fashion">Fashion & Apparel</option>
+                        <option value="home">Home & Living</option>
+                        <option value="beauty">Beauty & Personal Care</option>
+                        <option value="sports">Sports & Fitness</option>
+                        <option value="books">Books & Media</option>
+                        <option value="toys">Toys & Games</option>
+                        <option value="food">Food & Grocery</option>
+                        <option value="automotive">Automotive</option>
+                        <option value="health">Health & Wellness</option>
+                        <option value="jewelry">Jewelry & Accessories</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" placeholder="Enter product name" value="Premium Widget">
+                </div>
+
+                <div class="input-group">
+                    <label for="basePrice">Base Price (₹)</label>
+                    <input type="number" id="basePrice" placeholder="Enter base price" value="500">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="discount">Discount (%)</label>
+                    <input type="number" id="discount" placeholder="Enter discount %" value="10" min="0" max="100">
+                </div>
+            </div>
+
+            <div class="section-title">📊 Market Factors</div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="demandLevel">Demand Level</label>
+                    <select id="demandLevel">
+                        <option value="very-low">Very Low</option>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="very-high">Very High</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="competitorPrice">Competitor Price (₹)</label>
+                    <input type="number" id="competitorPrice" placeholder="Enter competitor price" value="480">
+                </div>
+            </div>
+
+            <div class="section-title">📅 Time & Context Factors</div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="seasonality">Seasonality Factor</label>
+                    <select id="seasonality">
+                        <option value="normal">Normal Period</option>
+                        <option value="peak" selected>Peak Season</option>
+                        <option value="off-peak">Off-Peak</option>
+                        <option value="holiday">Holiday Season</option>
+                        <option value="festival">Festival Sale</option>
+                        <option value="clearance">Clearance Sale</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="dayOfWeek">Day of Week</label>
+                    <select id="dayOfWeek">
+                        <option value="monday">Monday</option>
+                        <option value="tuesday">Tuesday</option>
+                        <option value="wednesday">Wednesday</option>
+                        <option value="thursday">Thursday</option>
+                        <option value="friday">Friday</option>
+                        <option value="saturday" selected>Saturday</option>
+                        <option value="sunday">Sunday</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="isHoliday">Is Holiday?</label>
+                    <select id="isHoliday">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="customerSegment">Customer Segmentation</label>
+                    <select id="customerSegment">
+                        <option value="premium">Premium</option>
+                        <option value="standard" selected>Standard</option>
+                        <option value="budget">Budget</option>
+                        <option value="student">Student</option>
+                        <option value="senior">Senior Citizen</option>
+                        <option value="corporate">Corporate</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Enter city/region" value="Mumbai">
+                </div>
+
+                <div class="input-group">
+                    <label for="inventory">Inventory Level (%)</label>
+                    <input type="number" id="inventory" placeholder="Current inventory %" value="60" min="0" max="100">
+                </div>
+            </div>
+
+           
+
+            <button class="predict-btn" onclick="predictPrice()">🔮 Predict Dynamic Price</button>
+
+            <div class="result-section" id="resultSection">
+                <div class="price-result">
+                    <h3>🎯 Ready to See Your Results!</h3>
+                    <p style="margin: 20px 0; color: #666; font-size: 1.1em;">Click the button below to view your detailed pricing analysis on a dedicated results page.</p>
+                    <button onclick="viewFullResults()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 18px 50px; font-size: 1.2em; border-radius: 50px; cursor: pointer; font-weight: 700; margin-top: 20px; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        📊 View Full Results →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script>
+        let demandChart = null;
+        let productDataset = [];
+
+        // Load CSV dataset on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            loadProductDataset();
+        });
+
+        function checkUserSession() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                // User is logged in, show user info
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('userName').textContent = currentUser.fullName.split(' ')[0];
+            } else {
+                // User is not logged in, redirect to login
+                if (confirm('Please login to access the pricing tool. Redirecting to login page...')) {
+                    window.location.href = 'login.html';
+                }
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        function loadProductDataset() {
+            const csvPath = 'marketing_product_dataset_500_rows.csv';
+            
+            Papa.parse(csvPath, {
+                download: true,
+                header: true,
+                complete: function(results) {
+                    productDataset = results.data;
+                    console.log('Dataset loaded:', productDataset.length, 'products');
+                    
+                    // Load first product as default
+                    if (productDataset.length > 0 && productDataset[0]) {
+                        loadProductToForm(productDataset[0]);
+                    }
+                },
+                error: function(error) {
+                    console.error('Error loading CSV:', error);
+                    // Fallback to default values if CSV can't be loaded
+                    console.log('Using default product values');
+                }
+            });
+        }
+
+        function loadProductToForm(product) {
+            // Display product info
+            console.log('Loading product:', product.product_id, product.product_category);
+            
+            // Map CSV columns to form fields based on actual dataset structure
+            if (product.product_id) {
+                document.getElementById('productId').value = product.product_id || 'PROD-001';
+            }
+            if (product.product_category) {
+                const categorySelect = document.getElementById('productCategory');
+                const csvCategory = (product.product_category || '').toLowerCase();
+                
+                // Map CSV category to select options
+                const categoryMap = {
+                    'electronics': 'electronics',
+                    'fashion': 'fashion',
+                    'apparel': 'fashion',
+                    'clothing': 'fashion',
+                    'home': 'home',
+                    'living': 'home',
+                    'beauty': 'beauty',
+                    'personal care': 'beauty',
+                    'sports': 'sports',
+                    'fitness': 'sports',
+                    'books': 'books',
+                    'media': 'books',
+                    'toys': 'toys',
+                    'games': 'toys',
+                    'food': 'food',
+                    'grocery': 'food',
+                    'automotive': 'automotive',
+                    'health': 'health',
+                    'wellness': 'health',
+                    'jewelry': 'jewelry',
+                    'accessories': 'jewelry'
+                };
+                
+                for (const [key, value] of Object.entries(categoryMap)) {
+                    if (csvCategory.includes(key)) {
+                        categorySelect.value = value;
+                        break;
+                    }
+                }
+            }
+            if (product.base_price) {
+                document.getElementById('basePrice').value = parseFloat(product.base_price) || 500;
+            }
+            if (product.discount_percentage) {
+                document.getElementById('discount').value = parseFloat(product.discount_percentage) || 10;
+            }
+            if (product.competitor_price) {
+                document.getElementById('competitorPrice').value = parseFloat(product.competitor_price) || 480;
+            }
+            if (product.demand_index) {
+                const demandSelect = document.getElementById('demandLevel');
+                const demandIndex = parseFloat(product.demand_index) || 5;
+                
+                // Map demand_index (0-10) to demand levels
+                if (demandIndex <= 2) demandSelect.value = 'very-low';
+                else if (demandIndex <= 4) demandSelect.value = 'low';
+                else if (demandIndex <= 6) demandSelect.value = 'medium';
+                else if (demandIndex <= 8) demandSelect.value = 'high';
+                else demandSelect.value = 'very-high';
+            }
+            if (product.stock_quantity) {
+                // Convert stock quantity to inventory percentage (assume max stock is 1000)
+                const stockQty = parseInt(product.stock_quantity) || 500;
+                const inventoryPercent = Math.min(100, Math.round((stockQty / 1000) * 100));
+                document.getElementById('inventory').value = inventoryPercent;
+            }
+            if (product.day_of_week) {
+                const daySelect = document.getElementById('dayOfWeek');
+                const dayOfWeek = parseInt(product.day_of_week) || 6;
+                const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+                daySelect.value = days[dayOfWeek] || 'saturday';
+            }
+            if (product.season) {
+                const seasonSelect = document.getElementById('seasonality');
+                const csvSeason = (product.season || '').toLowerCase();
+                
+                if (csvSeason.includes('summer')) seasonSelect.value = 'peak';
+                else if (csvSeason.includes('winter')) seasonSelect.value = 'peak';
+                else if (csvSeason.includes('monsoon')) seasonSelect.value = 'off-peak';
+                else if (csvSeason.includes('festival')) seasonSelect.value = 'festival';
+                else if (csvSeason.includes('clearance')) seasonSelect.value = 'clearance';
+                else seasonSelect.value = 'normal';
+            }
+            if (product.promotion_type) {
+                const seasonSelect = document.getElementById('seasonality');
+                const promoType = (product.promotion_type || '').toLowerCase();
+                
+                if (promoType.includes('clearance')) seasonSelect.value = 'clearance';
+                else if (promoType.includes('festival')) seasonSelect.value = 'festival';
+            }
+        }
+
+        function loadRandomProduct() {
+            if (productDataset.length > 0) {
+                const randomIndex = Math.floor(Math.random() * productDataset.length);
+                loadProductToForm(productDataset[randomIndex]);
+            }
+        }
+
+        function predictPrice() {
+            // Get all input values
+            const productId = document.getElementById('productId').value.trim();
+            const productCategory = document.getElementById('productCategory').value;
+            const productName = document.getElementById('productName').value.trim();
+            const basePrice = parseFloat(document.getElementById('basePrice').value);
+            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            const demandLevel = document.getElementById('demandLevel').value;
+            const competitorPrice = parseFloat(document.getElementById('competitorPrice').value);
+            const seasonality = document.getElementById('seasonality').value;
+            const dayOfWeek = document.getElementById('dayOfWeek').value;
+            const isHoliday = document.getElementById('isHoliday').value === 'yes';
+            const customerSegment = document.getElementById('customerSegment').value;
+            const location = document.getElementById('location').value.trim();
+            const inventory = parseInt(document.getElementById('inventory').value) || 50;
+
+            // Validation
+            if (!productId || !productName) {
+                alert('Please enter both Product ID and Product Name');
+                return;
+            }
+
+            if (isNaN(basePrice) || basePrice <= 0) {
+                alert('Please enter a valid base price in Rupees');
+                return;
+            }
+
+            if (isNaN(competitorPrice) || competitorPrice <= 0) {
+                alert('Please enter a valid competitor price in Rupees');
+                return;
+            }
+
+            // Apply discount to base price
+            const discountedBase = basePrice * (1 - discount / 100);
+
+            // Calculate dynamic price with all factors
+            let finalPrice = calculateDynamicPrice(
+                discountedBase, 
+                demandLevel, 
+                competitorPrice, 
+                seasonality, 
+                dayOfWeek,
+                isHoliday,
+                customerSegment,
+                location,
+                inventory
+            );
+
+            // Calculate price change percentage
+            const priceChange = ((finalPrice - basePrice) / basePrice) * 100;
+            const finalSavings = basePrice - finalPrice;
+
+            // Generate comprehensive recommendation
+            const recommendation = generateRecommendationText(
+                basePrice, 
+                finalPrice, 
+                discount,
+                demandLevel, 
+                competitorPrice, 
+                seasonality,
+                dayOfWeek,
+                isHoliday,
+                customerSegment,
+                productCategory,
+                inventory
+            );
+
+            // Prepare chart data
+            const dataPoints = {
+                'very-low': [20, 22, 19, 23, 21, 25, 24],
+                'low': [30, 35, 32, 38, 35, 40, 38],
+                'medium': [50, 55, 52, 58, 55, 60, 58],
+                'high': [75, 78, 80, 82, 85, 83, 88],
+                'very-high': [90, 92, 95, 93, 97, 95, 98]
+            };
+            const data = dataPoints[demandLevel] || dataPoints['medium'];
+            
+            // Calculate statistics
+            const avgDemand = data.reduce((a, b) => a + b, 0) / data.length;
+            const maxDemand = Math.max(...data);
+            const elasticity = (-0.8 - (avgDemand / 100) * 1.5).toFixed(2);
+            const variance = data.reduce((sum, val) => sum + Math.pow(val - avgDemand, 2), 0) / data.length;
+            const stdDev = Math.sqrt(variance);
+            const confidence = Math.min(98, Math.max(75, 95 - stdDev)).toFixed(0);
+            const trend = data[data.length - 1] > data[0] ? 'increasing' : 'stable';
+            
+            let insights = `Average demand is ${avgDemand.toFixed(0)}% with a weekly high of ${maxDemand}%. `;
+            if (trend === 'increasing') {
+                insights += `📈 Upward trend detected - consider gradual price increases through the week. `;
+            } else {
+                insights += `➡️ Stable demand pattern - current pricing strategy is effective. `;
+            }
+            if (stdDev > 5) {
+                insights += `⚠️ High variability suggests opportunity for dynamic adjustments.`;
+            }
+
+            // Store results in localStorage for results page
+            const resultsData = {
+                productId: productId,
+                productCategory: productCategory,
+                productName: productName,
+                location: location,
+                demandLevel: demandLevel,
+                seasonality: seasonality,
+                customerSegment: customerSegment,
+                dayOfWeek: dayOfWeek,
+                basePrice: basePrice,
+                discount: discount,
+                competitorPrice: competitorPrice,
+                finalPrice: finalPrice,
+                priceChange: priceChange,
+                savings: finalSavings,
+                elasticity: elasticity,
+                confidence: confidence,
+                avgDemand: avgDemand,
+                maxDemand: maxDemand,
+                trend: trend,
+                insights: insights,
+                recommendation: recommendation
+            };
+
+            localStorage.setItem('pricingResults', JSON.stringify(resultsData));
+
+            // Redirect to results page
+            window.location.href = 'results.html';
+        }
+
+        function viewFullResults() {
+            // Navigate to results page immediately
+            window.location.href = 'results.html';
+        }
+
+        function calculateDynamicPrice(
+            basePrice, 
+            demandLevel, 
+            competitorPrice, 
+            seasonality, 
+            dayOfWeek,
+            isHoliday,
+            customerSegment,
+            location,
+            inventory
+        ) {
+            // Demand multiplier
+            const demandMultipliers = {
+                'very-low': 0.70,
+                'low': 0.85,
+                'medium': 1.0,
+                'high': 1.25,
+                'very-high': 1.45
+            };
+            let demandMultiplier = demandMultipliers[demandLevel];
+
+            // Competitor price adjustment
+            let competitorFactor = 1.0;
+            if (competitorPrice > basePrice) {
+                competitorFactor = 1 + ((competitorPrice - basePrice) / basePrice) * 0.3;
+            } else {
+                competitorFactor = 1 - ((basePrice - competitorPrice) / basePrice) * 0.2;
+            }
+
+            // Seasonality multiplier
+            const seasonMultipliers = {
+                'normal': 1.0,
+                'peak': 1.30,
+                'off-peak': 0.80,
+                'holiday': 1.40,
+                'festival': 1.35,
+                'clearance': 0.75
+            };
+            let seasonMultiplier = seasonMultipliers[seasonality];
+
+            // Day of week factor (weekends higher)
+            const dayMultipliers = {
+                'monday': 0.95,
+                'tuesday': 0.95,
+                'wednesday': 0.98,
+                'thursday': 1.0,
+                'friday': 1.08,
+                'saturday': 1.12,
+                'sunday': 1.10
+            };
+            let dayMultiplier = dayMultipliers[dayOfWeek];
+
+            // Holiday factor
+            let holidayFactor = isHoliday ? 1.25 : 1.0;
+
+            // Customer segmentation
+            const segmentMultipliers = {
+                'premium': 1.30,
+                'standard': 1.0,
+                'budget': 0.85,
+                'student': 0.75,
+                'senior': 0.88,
+                'corporate': 1.15
+            };
+            let segmentMultiplier = segmentMultipliers[customerSegment];
+
+            // Location factor (metro cities have higher prices)
+            const metroCities = ['Mumbai', 'Delhi', 'Bangalore', 'Chennai', 'Hyderabad', 'Pune', 'Kolkata', 'Ahmedabad'];
+            let locationFactor = 1.0;
+            if (metroCities.some(city => location.toLowerCase().includes(city.toLowerCase()))) {
+                locationFactor = 1.10; // 10% higher in metros
+            }
+
+            // Inventory factor (low inventory = higher prices)
+            let inventoryFactor = 1.0;
+            if (inventory < 30) {
+                inventoryFactor = 1.15; // Low stock, increase price
+            } else if (inventory > 70) {
+                inventoryFactor = 0.90; // High stock, decrease price
+            }
+
+            // Calculate final price with all factors
+            let predictedPrice = basePrice * 
+                                demandMultiplier * 
+                                competitorFactor * 
+                                seasonMultiplier * 
+                                dayMultiplier *
+                                holidayFactor *
+                                segmentMultiplier *
+                                locationFactor *
+                                inventoryFactor;
+
+            // Ensure price is within reasonable range (50% to 200% of base)
+            predictedPrice = Math.max(predictedPrice, basePrice * 0.5);
+            predictedPrice = Math.min(predictedPrice, basePrice * 2.0);
+
+            return Math.round(predictedPrice * 100) / 100;
+        }
+
+        function generateRecommendationText(
+            basePrice, 
+            finalPrice, 
+            discount,
+            demandLevel, 
+            competitorPrice, 
+            seasonality,
+            dayOfWeek,
+            isHoliday,
+            customerSegment,
+            productCategory,
+            inventory
+        ) {
+            const priceChange = ((finalPrice - basePrice) / basePrice) * 100;
+            let recommendation = "";
+            let factors = [];
+
+            // Analyze each factor
+            if (demandLevel === 'high' || demandLevel === 'very-high') {
+                factors.push(`📈 <strong>High Demand:</strong> Strong market interest supports premium pricing`);
+            } else if (demandLevel === 'low' || demandLevel === 'very-low') {
+                factors.push(`📉 <strong>Low Demand:</strong> Consider promotional pricing to boost sales`);
+            }
+
+            if (competitorPrice < basePrice) {
+                factors.push(`💰 <strong>Competitive Edge:</strong> Your price is higher than competitors by ₹${(basePrice - competitorPrice).toFixed(2)}`);
+            }
+
+            if (isHoliday) {
+                factors.push(`🎉 <strong>Holiday Period:</strong> Increased spending justifies higher prices`);
+            }
+
+            if (seasonality === 'peak' || seasonality === 'holiday') {
+                factors.push(`☀️ <strong>Peak Season:</strong> Optimal time for revenue maximization`);
+            } else if (seasonality === 'clearance') {
+                factors.push(`🏷️ <strong>Clearance:</strong> Focus on volume over margin`);
+            }
+
+            if (dayOfWeek === 'friday' || dayOfWeek === 'saturday') {
+                factors.push(`📅 <strong>Weekend:</strong> Higher consumer activity expected`);
+            }
+
+            if (customerSegment === 'premium') {
+                factors.push(`💎 <strong>Premium Segment:</strong> Target customers value quality over price`);
+            } else if (customerSegment === 'budget' || customerSegment === 'student') {
+                factors.push(`🎯 <strong>Price-Sensitive Segment:</strong> Competitive pricing crucial`);
+            }
+
+            if (inventory < 30) {
+                factors.push(`⚠️ <strong>Low Inventory:</strong> Scarcity allows premium pricing`);
+            } else if (inventory > 70) {
+                factors.push(`📦 <strong>High Inventory:</strong> Consider discounts to reduce stock`);
+            }
+
+            if (discount > 0) {
+                factors.push(`🏷️ <strong>Discount Applied:</strong> ${discount}% discount from base price`);
+            }
+
+            // Category-specific insights
+            const categoryInsights = {
+                'electronics': `📱 <strong>Electronics:</strong> Fast depreciation, consider competitive tech pricing`,
+                'fashion': `👗 <strong>Fashion:</strong> Seasonal trends crucial, rotate inventory quickly`,
+                'home': `🏠 <strong>Home & Living:</strong> Stable demand, focus on quality perception`,
+                'beauty': `💄 <strong>Beauty:</strong> Brand loyalty high, premium positioning works`,
+                'sports': `⚽ <strong>Sports:</strong> Seasonal peaks, align with fitness trends`,
+                'books': `📚 <strong>Books:</strong> Price-sensitive, bundle strategies effective`,
+                'toys': `🎮 <strong>Toys:</strong> Holiday-driven, peak pricing during festivals`,
+                'food': `🍕 <strong>Food:</strong> Perishable, dynamic pricing based on expiry`,
+                'automotive': `🚗 <strong>Automotive:</strong> High-value items, emphasize value-adds`,
+                'health': `💊 <strong>Health:</strong> Essential items, stable pricing preferred`,
+                'jewelry': `💍 <strong>Jewelry:</strong> Luxury segment, premium pricing expected`,
+                'other': `📦 <strong>General:</strong> Apply standard market-based pricing`
+            };
+            
+            if (categoryInsights[productCategory]) {
+                factors.push(categoryInsights[productCategory]);
+            }
+
+            // Build main recommendation
+            if (priceChange > 20) {
+                recommendation = `<div style="font-size: 1.2em; margin-bottom: 15px;"><strong>🚀 Aggressive Price Increase Recommended (+${Math.abs(priceChange).toFixed(0)}%)</strong></div>`;
+                recommendation += `<p style="margin-bottom: 20px;">The dynamic pricing engine suggests a significant price increase based on multiple favorable factors. This is an optimal window for profit maximization.</p>`;
+            } else if (priceChange > 10) {
+                recommendation = `<div style="font-size: 1.2em; margin-bottom: 15px;"><strong>⬆️ Moderate Price Increase Recommended (+${Math.abs(priceChange).toFixed(0)}%)</strong></div>`;
+                recommendation += `<p style="margin-bottom: 20px;">Market conditions support a price increase. The system recommends adjusting pricing upward while monitoring competitor responses and demand elasticity.</p>`;
+            } else if (priceChange > 5) {
+                recommendation = `<div style="font-size: 1.2em; margin-bottom: 15px;"><strong>↗️ Slight Price Increase (+${Math.abs(priceChange).toFixed(0)}%)</strong></div>`;
+                recommendation += `<p style="margin-bottom: 20px;">Minor upward adjustment recommended to optimize margins while staying competitive.</p>`;
+            } else if (priceChange > -5) {
+                recommendation = `<div style="font-size: 1.2em; margin-bottom: 15px;"><strong>✅ Price is Optimal</strong></div>`;
+                recommendation += `<p style="margin-bottom: 20px;">Current pricing is well-balanced for market conditions. No immediate changes required.</p>`;
+            } else if (priceChange > -10) {
+                recommendation = `<div style="font-size: 1.2em; margin-bottom: 15px;"><strong>↘️ Slight Price Reduction (-${Math.abs(priceChange).toFixed(0)}%)</strong></div>`;
+                recommendation += `<p style="margin-bottom: 20px;">A modest price decrease could improve competitiveness and drive higher sales volume.</p>`;
+            } else if (priceChange > -20) {
+                recommendation = `<div style="font-size: 1.2em; margin-bottom: 15px;"><strong>⬇️ Price Reduction Recommended (-${Math.abs(priceChange).toFixed(0)}%)</strong></div>`;
+                recommendation += `<p style="margin-bottom: 20px;">Market conditions suggest lowering prices to maintain competitiveness and stimulate demand.</p>`;
+            } else {
+                recommendation = `<div style="font-size: 1.2em; margin-bottom: 15px;"><strong>🔻 Significant Price Reduction Needed (-${Math.abs(priceChange).toFixed(0)}%)</strong></div>`;
+                recommendation += `<p style="margin-bottom: 20px;">Aggressive pricing strategy recommended due to challenging market conditions or excess inventory.</p>`;
+            }
+
+            // Add contributing factors
+            if (factors.length > 0) {
+                recommendation += `<div style="background: rgba(255,255,255,0.15); padding: 15px; border-radius: 8px; margin-top: 20px;">`;
+                recommendation += `<strong style="display: block; margin-bottom: 10px; font-size: 1.1em;">📊 Key Contributing Factors:</strong>`;
+                recommendation += `<ul style="list-style: none; padding: 0;">`;
+                factors.forEach(factor => {
+                    recommendation += `<li style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.2);">${factor}</li>`;
+                });
+                recommendation += `</ul></div>`;
+            }
+
+            // Strategic advice
+            recommendation += `<div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">`;
+            recommendation += `<strong>💡 Strategic Advice:</strong> `;
+            
+            if (priceChange > 15 && demandLevel === 'very-high') {
+                recommendation += `Monitor demand closely. If it remains strong, maintain this price for 3-5 days before reassessing.`;
+            } else if (priceChange < -15) {
+                recommendation += `Implement price reduction gradually. Start with 10% now, then reassess in 48 hours. Consider bundling strategies.`;
+            } else if (inventory > 70 && priceChange < 0) {
+                recommendation += `Focus on volume-based promotions and bundle deals to clear excess inventory while protecting brand value.`;
+            } else if (customerSegment === 'premium' && priceChange > 0) {
+                recommendation += `Emphasize value proposition and quality messaging to justify premium pricing to target customers.`;
+            } else {
+                recommendation += `Continue monitoring key metrics (demand, competitor prices, conversion rates) and adjust dynamically every 24-48 hours.`;
+            }
+            
+            recommendation += `</div>`;
+
+            return recommendation;
+        }
+
+        function updateChart(demandLevel, finalPrice) {
+            const ctx = document.getElementById('demandChart').getContext('2d');
+
+            // Generate data points based on demand level with more realistic patterns
+            const dataPoints = {
+                'very-low': [20, 22, 19, 23, 21, 25, 24],
+                'low': [30, 35, 32, 38, 35, 40, 38],
+                'medium': [50, 55, 52, 58, 55, 60, 58],
+                'high': [75, 78, 80, 82, 85, 83, 88],
+                'very-high': [90, 92, 95, 93, 97, 95, 98]
+            };
+
+            const labels = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const data = dataPoints[demandLevel] || dataPoints['medium'];
+
+            // Calculate statistics
+            const avgDemand = data.reduce((a, b) => a + b, 0) / data.length;
+            const maxDemand = Math.max(...data);
+            const minDemand = Math.min(...data);
+            const trend = data[data.length - 1] > data[0] ? 'increasing' : 'stable';
+
+            // Update metric cards
+            const demandLabels = {
+                'very-low': 'Very Low',
+                'low': 'Low',
+                'medium': 'Medium',
+                'high': 'High',
+                'very-high': 'Very High'
+            };
+            document.getElementById('currentDemandLevel').textContent = demandLabels[demandLevel] || 'Medium';
+            
+            // Calculate price elasticity based on demand and price
+            const elasticity = (-0.8 - (avgDemand / 100) * 1.5).toFixed(2);
+            document.getElementById('priceElasticity').textContent = elasticity;
+            
+            // Calculate confidence score based on data consistency
+            const variance = data.reduce((sum, val) => sum + Math.pow(val - avgDemand, 2), 0) / data.length;
+            const stdDev = Math.sqrt(variance);
+            const confidence = Math.min(98, Math.max(75, 95 - stdDev)).toFixed(0);
+            document.getElementById('confidenceScore').textContent = confidence + '%';
+
+            // Generate insights
+            let insights = `Average demand is ${avgDemand.toFixed(0)}% with a weekly high of ${maxDemand}%. `;
+            if (trend === 'increasing') {
+                insights += `📈 Upward trend detected - consider gradual price increases through the week. `;
+            } else {
+                insights += `âž¡ï¸ Stable demand pattern - current pricing strategy is effective.`;
+            }
+            if (stdDev > 5) {
+                insights += ` âš ï¸ High variability suggests opportunity for dynamic adjustments.`;
+            }
+            document.getElementById('chartInsights').textContent = insights;
+
+            // Destroy existing chart
+            if (demandChart) {
+                demandChart.destroy();
+            }
+
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(102, 126, 234, 0.3)');
+            gradient.addColorStop(1, 'rgba(102, 126, 234, 0.01)');
+
+            // Create new chart with enhanced styling
+            demandChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Demand Index (%)',
+                        data: data,
+                        borderColor: '#667eea',
+                        backgroundColor: gradient,
+                        borderWidth: 4,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#667eea',
+                        pointBorderWidth: 3,
+                        pointRadius: 6,
+                        pointHoverRadius: 9,
+                        pointHoverBackgroundColor: '#667eea',
+                        pointHoverBorderColor: '#fff',
+                        pointHoverBorderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeInOutQuart'
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 14,
+                                    family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+                                    weight: '600'
+                                },
+                                color: '#667eea',
+                                padding: 15,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(102, 126, 234, 0.95)',
+                            titleFont: {
+                                size: 15,
+                                family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                size: 14,
+                                family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                            },
+                            padding: 15,
+                            cornerRadius: 10,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Demand: ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(102, 126, 234, 0.08)',
+                                lineWidth: 1.5
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                },
+                                font: {
+                                    size: 12,
+                                    family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                                },
+                                color: '#666'
+                            },
+                            border: {
+                                color: 'rgba(102, 126, 234, 0.2)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(102, 126, 234, 0.05)',
+                                lineWidth: 1
+                            },
+                            ticks: {
+                                font: {
+                                    size: 12,
+                                    family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                                },
+                                color: '#666'
+                            },
+                            border: {
+                                color: 'rgba(102, 126, 234, 0.2)'
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
